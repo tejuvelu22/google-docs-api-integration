@@ -1,0 +1,40 @@
+{
+  "name": "google-docs-api-integration",
+  "version": "1.0.0",
+  "description": "A Node.js application to create and open a Google Document using Google Docs API.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yourusername/google-docs-api-integration.git"
+  },
+  "keywords": [
+    "nodejs",
+    "express",
+    "google",
+    "docs",
+    "api",
+    "integration"
+  ],
+  "author": "Your Name <your.email@example.com>",
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.6.1",
+    "express": "^4.22.1",
+    "googleapis": "^105.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.22"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/yourusername/google-docs-api-integration/issues"
+  },
+  "homepage": "https://github.com/yourusername/google-docs-api-integration#readme"
+}

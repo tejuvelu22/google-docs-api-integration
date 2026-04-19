@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Docs API Integration</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <h1>Google Docs API Integration</h1>
+    </header>
+    <main>
+        <section class="form-section">
+            <h2>Create a New Document</h2>
+            <form id="create-doc-form">
+                <div class="form-group">
+                    <label for="doc-title">Document Title:</label>
+                    <input type="text" id="doc-title" name="doc-title" required>
+                </div>
+                <button type="submit" class="btn">Create Document</button>
+            </form>
+        </section>
+        <section class="open-doc-section">
+            <h2>Open an Existing Document</h2>
+            <form id="open-doc-form">
+                <div class="form-group">
+                    <label for="doc-id">Document ID:</label>
+                    <input type="text" id="doc-id" name="doc-id" required>
+                </div>
+                <button type="submit" class="btn">Open Document</button>
+            </form>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2023 Google Docs API Integration. All rights reserved.</p>
+    </footer>
+    <script>
+        document.getElementById('create-doc-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const title = document.getElementById('doc-title').value;
+            fetch('/docs/create', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ title })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert('Document created successfully!');
+                } else {
+                    alert('Error creating document.');
+                }
+            })
+            .catch(error => console.error('Error:', error));
+        });
+
+        document.getElementById('open-doc-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const docId = document.getElementById('doc-id').value;
+            window.open(`https://docs.google.com/document/d/${docId}`, '_blank');
+        });
+    </script>
+</body>
+</html>
